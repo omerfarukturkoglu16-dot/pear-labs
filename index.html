@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pear Labs — Donanım & Robotik Mühendisliği</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome İkonları -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        surface: {
+                            base: '#09090b',
+                            elevated: '#111114',
+                            subtle: '#18181b',
+                        },
+                        pear: {
+                            red: '#FA2828',
+                            accent: '#E4E4E7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #09090b;
+            color: #fafafa;
+            overflow-x: hidden;
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+        }
+
+        /* Ultra-Minimalist Teknik Izgara */
+        .tech-grid {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+        }
+
+        /* İnce 1px Endüstriyel Çerçeve Yapısı */
+        .hairline-card {
+            background-color: #0c0c0e;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: border-color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+        }
+
+        .hairline-card:hover {
+            border-color: rgba(255, 255, 255, 0.22);
+            background-color: #101013;
+        }
+
+        /* Minimalist Kaydırma Çubuğu */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FA2828;
+        }
+    </style>
+</head>
+<body class="tech-grid antialiased selection:bg-[#FA2828] selection:text-white">
+
+    <!-- Bildirim (Toast) Alanı (alert() yerine kullanılır) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 pointer-events-none"></div>
+
+    <!-- 1. MİNİMALİST ÜST MENÜ (HEADER) -->
+    <header class="fixed top-0 left-0 right-0 z-40 bg-[#09090b]/85 backdrop-blur-md border-b border-white/[0.08]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex items-center justify-between h-16">
+                
+                <!-- Sol: Birebir Satır İçi (Inline) Pear Labs Logosu (Sıfır Taşma) -->
+                <a href="#anasayfa" class="flex items-center gap-3 group">
+                    <div class="w-9 h-9 rounded-lg bg-[#111114] border border-white/10 flex items-center justify-center p-1 group-hover:border-white/25 transition-colors">
+                        <svg class="w-full h-full" viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg">
+                            <defs>
+                                <clipPath id="pear-clip-nav">
+                                    <path d="M 190 54 L 186 22 C 185 11, 192 5, 206 5 C 219 5, 225 11, 224 22 L 220 54 C 274 60, 300 96, 312 146 C 324 190, 372 222, 380 286 C 388 358, 328 430, 204 432 C 80 434, 20 358, 28 286 C 36 222, 84 190, 96 146 C 108 96, 134 60, 190 54 Z"/>
+                                </clipPath>
+                            </defs>
+                            <!-- Kırmızı Armut Gövdesi -->
+                            <path d="M 190 54 L 186 22 C 185 11, 192 5, 206 5 C 219 5, 225 11, 224 22 L 220 54 C 274 60, 300 96, 312 146 C 324 190, 372 222, 380 286 C 388 358, 328 430, 204 432 C 80 434, 20 358, 28 286 C 36 222, 84 190, 96 146 C 108 96, 134 60, 190 54 Z" fill="#FA2828"/>
+                            <!-- Doğrudan Armut Sınırına Kırpılmış Orantılı Anahtar -->
+                            <g clip-path="url(#pear-clip-nav)">
+                                <g transform="translate(232, 278) rotate(-45) scale(1.25)">
+                                    <path d="M -18 -40 L -18 -11 C -18 -1, -10 7, 0 7 C 10 7, 18 -1, 18 -11 L 18 -40 C 39 -32, 51 -11, 47 12 C 44 30, 32 43, 21 49 L 21 210 L -21 210 L -21 49 C -32 43, -44 30, -47 12 C -51 -11, -39 -32, -18 -40 Z" fill="#FA2828" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+                                    <rect x="-6.5" y="42" width="13" height="168" rx="4" fill="#FFFFFF"/>
+                                </g>
+                            </g>
+                        </svg>
+                    </div>
+                    <div class="flex items-baseline gap-2">
+                        <span class="text-base font-semibold tracking-tight text-white">PEAR</span>
+                        <span class="text-[11px] font-mono text-zinc-400 tracking-widest uppercase">LABS</span>
+                    </div>
+                </a>
+
+                <!-- Orta: Sade Navigasyon Linkleri -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#urunler" class="text-xs font-mono uppercase tracking-wider text-zinc-400 hover:text-white transition-colors">Ürünler</a>
+                    <a href="#haberler" class="text-xs font-mono uppercase tracking-wider text-zinc-400 hover:text-white transition-colors">Haberler</a>
+                    <a href="#destek" class="text-xs font-mono uppercase tracking-wider text-zinc-400 hover:text-white transition-colors">Destek</a>
+                </nav>
+
+                <!-- Sağ: Yönetici Butonu ve Mobil Menü -->
+                <div class="flex items-center gap-2.5">
+                    <button onclick="openAdminModal()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-[#111114] hover:bg-zinc-800/80 border border-white/10 hover:border-white/25 text-xs font-mono text-zinc-200 transition-all">
+                        <span id="admin-status-dot" class="w-1.5 h-1.5 rounded-full bg-[#FA2828]"></span>
+                        <span id="admin-btn-text">Yönetici</span>
+                    </button>
+
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg bg-[#111114] border border-white/10 text-zinc-300 hover:text-white" aria-label="Menü">
+                        <i class="fa-solid fa-bars text-sm" id="mobile-menu-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobil Açılır Menü -->
+        <div id="mobile-menu" class="hidden md:hidden bg-[#09090b] border-b border-white/10 px-4 py-4 space-y-1">
+            <a href="#urunler" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-xs font-mono uppercase tracking-wider text-zinc-300 hover:bg-white/5 hover:text-white">01 / Ürünler</a>
+            <a href="#haberler" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-xs font-mono uppercase tracking-wider text-zinc-300 hover:bg-white/5 hover:text-white">02 / Haberler</a>
+            <a href="#destek" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-xs font-mono uppercase tracking-wider text-zinc-300 hover:bg-white/5 hover:text-white">03 / Destek</a>
+        </div>
+    </header>
+
+    <!-- 2. HERO (ANA VİTRİN) BÖLÜMÜ -->
+    <section id="anasayfa" class="pt-32 pb-20 sm:pt-40 sm:pb-28 border-b border-white/[0.08]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Sol: Endüstriyel Tipografi ve Açıklama -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-3 py-1 rounded-md bg-[#111114] border border-white/10 text-[11px] font-mono text-zinc-400">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                        <span>SYS.REV 2026.11 // DONANIM & ROBOTİK ATÖLYESİ</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-white leading-[1.08]">
+                        Geleceğin Donanım ve Otonom Sistemleri.
+                    </h1>
+
+                    <p class="text-sm sm:text-base text-zinc-400 max-w-xl leading-relaxed font-normal">
+                        Elektrikli kişisel mobilite platformlarından mikrodenetleyici tabanlı akıllı hava filtreleme ünitelerine ve otonom hedefleme mekanizmalarına kadar yalın, işlevsel mühendislik prototipleri geliştiriyoruz.
+                    </p>
+
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="#urunler" class="px-5 py-3 rounded-lg bg-white text-zinc-950 hover:bg-zinc-200 font-medium text-xs font-mono uppercase tracking-wider transition-colors inline-flex items-center gap-2">
+                            <span>Ürünleri İncele</span>
+                            <i class="fa-solid fa-arrow-down text-[10px]"></i>
+                        </a>
+                        <a href="#destek" class="px-5 py-3 rounded-lg bg-[#111114] hover:bg-zinc-900 border border-white/10 hover:border-white/25 text-zinc-200 font-mono text-xs uppercase tracking-wider transition-all inline-flex items-center gap-2">
+                            <span>İletişime Geç</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </a>
+                    </div>
+
+                    <!-- Teknik Alt Metrikler -->
+                    <div class="grid grid-cols-3 gap-4 pt-8 border-t border-white/[0.08] max-w-lg">
+                        <div>
+                            <div class="text-[11px] font-mono text-zinc-500 uppercase">MODÜLLER</div>
+                            <div class="text-lg font-mono font-medium text-white mt-0.5">03 Aktif</div>
+                        </div>
+                        <div>
+                            <div class="text-[11px] font-mono text-zinc-500 uppercase">MİMARİ</div>
+                            <div class="text-lg font-mono font-medium text-white mt-0.5">Arduino / IoT</div>
+                        </div>
+                        <div>
+                            <div class="text-[11px] font-mono text-zinc-500 uppercase">DURUM</div>
+                            <div class="text-lg font-mono font-medium text-emerald-400 mt-0.5">Ar-Ge Aktif</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ: Büyük 1:1 Pear Labs Marka Mührü Kutusu -->
+                <div class="lg:col-span-5 flex justify-center lg:justify-end">
+                    <div class="w-full max-w-[340px] aspect-square rounded-2xl bg-[#0c0c0e] border border-white/[0.08] p-8 flex flex-col justify-between relative">
+                        <!-- Köşe Teknik Koordinat İşaretleri -->
+                        <div class="flex items-center justify-between text-[10px] font-mono text-zinc-500">
+                            <span>FIG.00 — EMBLEM</span>
+                            <span>PEAR-ID // 1:1</span>
+                        </div>
+
+                        <!-- Birebir Kırmızı Armut & 3 Çizgili Anahtar Amblemi (Satır İçi Kırpma + 1:1 Oran) -->
+                        <div class="my-auto flex items-center justify-center py-4">
+                            <svg class="w-48 h-52 sm:w-52 sm:h-56 drop-shadow-[0_12px_30px_rgba(250,40,40,0.18)]" viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <clipPath id="pear-clip-hero">
+                                        <path d="M 190 54 L 186 22 C 185 11, 192 5, 206 5 C 219 5, 225 11, 224 22 L 220 54 C 274 60, 300 96, 312 146 C 324 190, 372 222, 380 286 C 388 358, 328 430, 204 432 C 80 434, 20 358, 28 286 C 36 222, 84 190, 96 146 C 108 96, 134 60, 190 54 Z"/>
+                                    </clipPath>
+                                </defs>
+                                <!-- 1. Ana Kırmızı Armut Silüeti -->
+                                <path d="M 190 54 L 186 22 C 185 11, 192 5, 206 5 C 219 5, 225 11, 224 22 L 220 54 C 274 60, 300 96, 312 146 C 324 190, 372 222, 380 286 C 388 358, 328 430, 204 432 C 80 434, 20 358, 28 286 C 36 222, 84 190, 96 146 C 108 96, 134 60, 190 54 Z" fill="#FA2828"/>
+                                
+                                <!-- 2. Armut İçine Tam Kırpılmış 3 Çizgili İngiliz Anahtarı (%125 Ölçek) -->
+                                <g clip-path="url(#pear-clip-hero)">
+                                    <g transform="translate(232, 278) rotate(-45) scale(1.25)">
+                                        <path d="M -18 -40 L -18 -11 C -18 -1, -10 7, 0 7 C 10 7, 18 -1, 18 -11 L 18 -40 C 39 -32, 51 -11, 47 12 C 44 30, 32 43, 21 49 L 21 210 L -21 210 L -21 49 C -32 43, -44 30, -47 12 C -51 -11, -39 -32, -18 -40 Z" fill="#FA2828" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+                                        <rect x="-6.5" y="42" width="13" height="168" rx="4" fill="#FFFFFF"/>
+                                    </g>
+                                </g>
+                            </svg>
+                        </div>
+
+                        <!-- Alt Teknik Etiket -->
+                        <div class="flex items-center justify-between pt-3 border-t border-white/[0.06] text-[11px] font-mono text-zinc-400">
+                            <span>PEAR LABS OFFICIAL</span>
+                            <span class="text-[#FA2828]">#FA2828</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. ÜRÜNLER BÖLÜMÜ (CAD / TEKNİK ÇİZİM KARTLARI) -->
+    <section id="urunler" class="py-20 sm:py-24 border-b border-white/[0.08]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <!-- Bölüm Üst Başlığı -->
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+                <div>
+                    <div class="text-[11px] font-mono text-zinc-500 uppercase tracking-widest mb-2">01 // DONANIM ENVANTERİ</div>
+                    <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Ürünler & Prototipler</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-zinc-400 max-w-md">
+                    Teknik spesifikasyonları görüntülemek için ilgili donanım modülünü seçin.
+                </p>
+            </div>
+
+            <!-- 3 Ürün Kartı Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                <!-- MODÜL 01: POWER BOARD -->
+                <div class="hairline-card rounded-xl flex flex-col justify-between overflow-hidden group">
+                    <div>
+                        <!-- Üst Meta Bar -->
+                        <div class="px-5 py-3 border-b border-white/[0.06] flex items-center justify-between text-[11px] font-mono">
+                            <span class="text-zinc-500">MOD-01 // MOBİLİTE</span>
+                            <span class="text-emerald-400 flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> PROTOTİP v1.0
+                            </span>
+                        </div>
+
+                        <!-- Monokrom Teknik CAD Çizimi -->
+                        <div class="h-56 bg-[#09090b] border-b border-white/[0.06] p-6 flex items-center justify-center relative">
+                            <svg viewBox="0 0 320 220" class="w-full h-full max-w-[240px] opacity-90 group-hover:opacity-100 transition-opacity" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Zemin Referans Çizgisi -->
+                                <line x1="20" y1="196" x2="300" y2="196" stroke="#27272a" stroke-width="1" stroke-dasharray="4 4"/>
+                                <!-- Sol Kalın Arazi Tekeri -->
+                                <rect x="40" y="132" width="36" height="62" rx="6" fill="#18181b" stroke="#71717a" stroke-width="1.5"/>
+                                <line x1="40" y1="147" x2="76" y2="147" stroke="#3f3f46" stroke-width="1.5"/>
+                                <line x1="40" y1="163" x2="76" y2="163" stroke="#3f3f46" stroke-width="1.5"/>
+                                <line x1="40" y1="179" x2="76" y2="179" stroke="#3f3f46" stroke-width="1.5"/>
+                                <!-- Sağ Kalın Arazi Tekeri -->
+                                <rect x="244" y="132" width="36" height="62" rx="6" fill="#18181b" stroke="#71717a" stroke-width="1.5"/>
+                                <line x1="244" y1="147" x2="280" y2="147" stroke="#3f3f46" stroke-width="1.5"/>
+                                <line x1="244" y1="163" x2="280" y2="163" stroke="#3f3f46" stroke-width="1.5"/>
+                                <line x1="244" y1="179" x2="280" y2="179" stroke="#3f3f46" stroke-width="1.5"/>
+                                <!-- Metal Aks Bağlantıları -->
+                                <rect x="76" y="152" width="14" height="32" fill="#27272a" stroke="#71717a" stroke-width="1"/>
+                                <rect x="230" y="152" width="14" height="32" fill="#27272a" stroke="#71717a" stroke-width="1"/>
+                                <!-- Alt Motor Kontrol Kutusu -->
+                                <rect x="132" y="164" width="56" height="24" rx="2" fill="#18181b" stroke="#FA2828" stroke-width="1.2"/>
+                                <!-- Şasi Platformu -->
+                                <rect x="74" y="146" width="172" height="10" rx="2" fill="#18181b" stroke="#a1a1aa" stroke-width="1.5"/>
+                                <!-- 12V/24V Akü Bloğu -->
+                                <rect x="92" y="118" width="44" height="28" rx="2" fill="#09090b" stroke="#a1a1aa" stroke-width="1.5"/>
+                                <line x1="98" y1="114" x2="106" y2="114" stroke="#FA2828" stroke-width="2"/>
+                                <line x1="122" y1="114" x2="130" y2="114" stroke="#a1a1aa" stroke-width="2"/>
+                                <!-- Krom Direksiyon Borusu -->
+                                <rect x="156" y="42" width="8" height="104" fill="#27272a" stroke="#d4d4d8" stroke-width="1.2"/>
+                                <!-- Üst T-Bar Gidon -->
+                                <rect x="96" y="34" width="128" height="8" rx="2" fill="#18181b" stroke="#e4e4e7" stroke-width="1.5"/>
+                                <!-- Merkezi Pear Rozet Noktası -->
+                                <circle cx="160" cy="54" r="9" fill="#09090b" stroke="#FA2828" stroke-width="1.5"/>
+                                <circle cx="160" cy="54" r="3.5" fill="#FA2828"/>
+                            </svg>
+                        </div>
+
+                        <!-- Açıklama -->
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-white mb-2">Power Board</h3>
+                            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-5">
+                                Güçlendirilmiş hibrit şasi, yüksek torklu çift tekerlek tahriki ve merkezi denge gidonu ile donatılmış kişisel elektrikli ulaşım platformu.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] text-[11px] font-mono text-zinc-300">12V/24V Akü</span>
+                                <span class="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] text-[11px] font-mono text-zinc-300">Çift Tahrik</span>
+                                <span class="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] text-[11px] font-mono text-zinc-300">Krom T-Gidon</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6">
+                        <button onclick="openProductModal('powerboard')" class="w-full py-2.5 px-4 rounded-lg bg-[#141417] hover:bg-white hover:text-zinc-950 border border-white/10 text-zinc-200 font-mono text-xs transition-all flex items-center justify-between">
+                            <span>TEKNİK DETAYLAR</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- MODÜL 02: AKILLI HAVA TEMİZLEYİCİ -->
+                <div class="hairline-card rounded-xl flex flex-col justify-between overflow-hidden group">
+                    <div>
+                        <!-- Üst Meta Bar -->
+                        <div class="px-5 py-3 border-b border-white/[0.06] flex items-center justify-between text-[11px] font-mono">
+                            <span class="text-zinc-500">MOD-02 // SENSÖR & IoT</span>
+                            <span class="text-sky-400 flex items-center gap-1.5">
+                                <span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span> AKTİF SİSTEM
+                            </span>
+                        </div>
+
+                        <!-- Monokrom Teknik CAD Çizimi (LCD ekran: Hava: 943 / Fan Gucu: %100) -->
+                        <div class="h-56 bg-[#09090b] border-b border-white/[0.06] p-6 flex items-center justify-center relative">
+                            <svg viewBox="0 0 320 220" class="w-full h-full max-w-[250px] opacity-90 group-hover:opacity-100 transition-opacity" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Devre Tablası -->
+                                <path d="M35 162L75 74H275L255 190H35V162Z" fill="#121215" stroke="#52525b" stroke-width="1.5"/>
+                                <!-- Sol Konik HEPA / Partikül Filtresi -->
+                                <ellipse cx="82" cy="115" rx="26" ry="36" fill="#18181b" stroke="#a1a1aa" stroke-width="1.5"/>
+                                <path d="M82 89L46 99V131L82 141V89Z" fill="#27272a" stroke="#d4d4d8" stroke-width="1.2"/>
+                                <line x1="55" y1="97" x2="55" y2="133" stroke="#71717a" stroke-width="1.2"/>
+                                <line x1="64" y1="94" x2="64" y2="136" stroke="#71717a" stroke-width="1.2"/>
+                                <line x1="73" y1="92" x2="73" y2="138" stroke="#71717a" stroke-width="1.2"/>
+                                <ellipse cx="46" cy="115" rx="7" ry="16" fill="#18181b" stroke="#a1a1aa" stroke-width="1.2"/>
+                                <!-- MQ Hava Kalitesi Sensörü -->
+                                <rect x="114" y="102" width="22" height="14" rx="2" fill="#18181b" stroke="#a1a1aa" stroke-width="1.2"/>
+                                <circle cx="118" cy="109" r="6.5" fill="#27272a" stroke="#e4e4e7" stroke-width="1.2"/>
+                                <!-- Arduino Mikrodenetleyici Kartı -->
+                                <rect x="195" y="82" width="56" height="42" rx="2" fill="#18181b" stroke="#a1a1aa" stroke-width="1.5"/>
+                                <rect x="205" y="95" width="26" height="10" fill="#09090b" stroke="#71717a" stroke-width="1"/>
+                                <circle cx="242" cy="90" r="2" fill="#FA2828"/>
+                                <circle cx="242" cy="98" r="2" fill="#34d399"/>
+                                <!-- Bağlantı Hatları -->
+                                <path d="M136 108C160 108 170 95 195 95" stroke="#71717a" stroke-width="1.2"/>
+                                <path d="M136 112C165 115 175 102 195 102" stroke="#a1a1aa" stroke-width="1.2"/>
+                                <!-- 16x2 Mavi LCD Ekran -->
+                                <rect x="148" y="140" width="98" height="38" rx="2" fill="#18181b" stroke="#71717a" stroke-width="1.5"/>
+                                <rect x="155" y="146" width="84" height="26" rx="1.5" fill="#0284c7" stroke="#38bdf8" stroke-width="1"/>
+                                <text x="160" y="157" fill="#ffffff" font-size="7.2" font-family="JetBrains Mono, monospace" font-weight="600">Hava: 943</text>
+                                <text x="160" y="167" fill="#ffffff" font-size="7.2" font-family="JetBrains Mono, monospace" font-weight="600">Fan Gucu: %100</text>
+                            </svg>
+                        </div>
+
+                        <!-- Açıklama -->
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-white mb-2">Akıllı Hava Temizleyici</h3>
+                            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-5">
+                                Ortam havasını anlık ölçen MQ sensörleri, konik partikül filtresi ve 16x2 LCD ekran üzerinden otomatik fan hızı kontrolü sunan Arduino tabanlı sistem.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] text-[11px] font-mono text-zinc-300">MQ Sensör</span>
+                                <span class="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] text-[11px] font-mono text-zinc-300">16x2 LCD</span>
+                                <span class="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] text-[11px] font-mono text-zinc-300">Oto Fan %100</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6">
+                        <button onclick="openProductModal('airpurifier')" class="w-full py-2.5 px-4 rounded-lg bg-[#141417] hover:bg-white hover:text-zinc-950 border border-white/10 text-zinc-200 font-mono text-xs transition-all flex items-center justify-between">
+                            <span>TEKNİK DETAYLAR</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- MODÜL 03: OTONOM TARET (YENİ PROJE GELİYOR!) -->
+                <div id="urun-taret" class="hairline-card rounded-xl flex flex-col justify-between overflow-hidden group border-[#FA2828]/35">
+                    <div>
+                        <!-- Üst Meta Bar -->
+                        <div class="px-5 py-3 border-b border-white/[0.06] flex items-center justify-between text-[11px] font-mono">
+                            <span class="text-zinc-500">MOD-03 // OTONOM</span>
+                            <span class="px-2 py-0.5 rounded bg-[#FA2828]/15 border border-[#FA2828]/40 text-[#FA2828] font-semibold">
+                                YENİ PROJE GELİYOR!
+                            </span>
+                        </div>
+
+                        <!-- Monokrom Tripod Taret Silüeti & Soru İşareti -->
+                        <div class="h-56 bg-[#09090b] border-b border-white/[0.06] p-6 flex items-center justify-center relative">
+                            <svg viewBox="0 0 320 220" class="w-full h-full max-w-[240px] opacity-90 group-hover:opacity-100 transition-opacity" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Arka Plan Teknik Soru İşareti -->
+                                <text x="165" y="172" text-anchor="middle" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5" font-size="155" font-weight="700" font-family="Inter, sans-serif">?</text>
+                                
+                                <!-- Tripod Ayakları -->
+                                <line x1="155" y1="142" x2="108" y2="210" stroke="#e4e4e7" stroke-width="6" stroke-linecap="round"/>
+                                <line x1="155" y1="142" x2="202" y2="210" stroke="#e4e4e7" stroke-width="6" stroke-linecap="round"/>
+                                <line x1="155" y1="142" x2="155" y2="212" stroke="#a1a1aa" stroke-width="6" stroke-linecap="round"/>
+                                <!-- Dikey Gövde -->
+                                <rect x="150" y="86" width="10" height="60" fill="#18181b" stroke="#e4e4e7" stroke-width="1.5"/>
+                                <!-- Taret Başlığı -->
+                                <path d="M116 76C116 62 184 62 184 76V90H116V76Z" fill="#18181b" stroke="#e4e4e7" stroke-width="1.5"/>
+                                <!-- Açılı Namlu / Sensör Modülü -->
+                                <rect x="174" y="68" width="42" height="9" rx="2" transform="rotate(-24 174 68)" fill="#18181b" stroke="#e4e4e7" stroke-width="1.5"/>
+                                <!-- Lazer Hedef Noktası -->
+                                <circle cx="215" cy="51" r="3" fill="#FA2828"/>
+                                <line x1="215" y1="51" x2="255" y2="33" stroke="#FA2828" stroke-width="1" stroke-dasharray="3 3"/>
+                            </svg>
+                        </div>
+
+                        <!-- Açıklama -->
+                        <div class="p-6">
+                            <h3 class="text-lg font-semibold text-white mb-2">Otonom Taret Sistemi</h3>
+                            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-5">
+                                Tripod denge platformu üzerinde çok eksenli servo kontrolü ve akıllı hedef takip mekanizmasıyla geliştirilen yeni nesil robotik sistem.
+                            </p>
+                            <div class="flex flex-wrap gap-1.5">
+                                <span class="px-2 py-0.5 rounded bg-[#FA2828]/10 border border-[#FA2828]/30 text-[11px] font-mono text-[#FA2828]">Çok Yakında</span>
+                                <span class="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] text-[11px] font-mono text-zinc-300">Tripod Gövde</span>
+                                <span class="px-2 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] text-[11px] font-mono text-zinc-300">Servo Eksen</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 pb-6">
+                        <button onclick="openProductModal('turret')" class="w-full py-2.5 px-4 rounded-lg bg-[#FA2828]/15 hover:bg-[#FA2828] border border-[#FA2828]/40 text-white font-mono text-xs transition-all flex items-center justify-between">
+                            <span>TEKNİK DETAYLAR</span>
+                            <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. HABERLER & DUYURULAR BÖLÜMÜ -->
+    <section id="haberler" class="py-20 sm:py-24 border-b border-white/[0.08]">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+                <div>
+                    <div class="text-[11px] font-mono text-zinc-500 uppercase tracking-widest mb-2">02 // GELİŞTİRME KAYITLARI</div>
+                    <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Haberler & Duyurular</h2>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <span id="news-admin-badge" class="hidden items-center gap-1.5 px-2.5 py-1 rounded bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-mono">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> YETKİLİ AKTİF
+                    </span>
+                    <button onclick="openAdminModal()" class="px-3.5 py-2 rounded-lg bg-[#111114] hover:bg-zinc-900 border border-white/10 hover:border-white/25 text-xs font-mono text-zinc-300 transition-colors inline-flex items-center gap-2">
+                        <i class="fa-solid fa-sliders text-[#FA2828] text-[11px]"></i>
+                        <span>İçerik Yönetimi</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Haber Kartları Listesi -->
+            <div id="news-container" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- JavaScript ile doldurulacak -->
+            </div>
+
+            <!-- İstenen Önemli Teknik Bilgilendirme Kutusu -->
+            <div class="mt-8 p-4 sm:p-5 rounded-xl bg-[#0c0c0e] border border-white/[0.08] flex items-start gap-3.5">
+                <i class="fa-solid fa-circle-info text-zinc-400 mt-0.5 text-sm shrink-0"></i>
+                <p class="text-xs text-zinc-400 leading-relaxed">
+                    <strong class="text-zinc-200 font-medium">Önemli Not (Yetkili Paneli Hakkında):</strong> Bu sitede haberler tarayıcı hafızasına (<code class="font-mono text-zinc-300">localStorage</code>) kaydedildiği için, yetkili panelinden (<code class="font-mono text-zinc-300">1453</code>) eklediğin haberleri sadece o bilgisayardan/telefondan gören kişiler görebilir. Eğer senin eklediğin haberleri herkesin kendi cihazında görmesini istersen, ileride ücretsiz bir veritabanı (örneğin Firebase veya Supabase) bağlamamız gerekir. Bunu yapmak istersen haber vermen yeterli!
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. DESTEK VE İLETİŞİM BÖLÜMÜ -->
+    <section id="destek" class="py-20 sm:py-24">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                
+                <!-- Sol: Doğrudan E-Posta & Bilgi -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <div class="text-[11px] font-mono text-zinc-500 uppercase tracking-widest mb-2">03 // İLETİŞİM KANALI</div>
+                        <h2 class="text-2xl sm:text-3xl font-semibold tracking-tight text-white">Destek Merkezi</h2>
+                    </div>
+
+                    <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                        Donanım projelerimiz hakkında teknik bilgi almak, iş birliği taleplerinizi iletmek veya geri bildirim paylaşmak için formu kullanabilir ya da resmi destek adresimize doğrudan yazabilirsiniz.
+                    </p>
+
+                    <!-- Tek Tıkla Kopyalanabilir E-Posta Kutusu -->
+                    <div class="p-4 rounded-xl bg-[#0c0c0e] border border-white/[0.08] space-y-2.5">
+                        <div class="text-[10px] font-mono text-zinc-500 uppercase tracking-wider">RESMİ DESTEK ADRESİ</div>
+                        <div class="flex items-center justify-between gap-2 bg-[#09090b] px-3 py-2.5 rounded-lg border border-white/[0.06]">
+                            <span id="official-email" class="text-xs font-mono text-zinc-200 truncate">pear.labs.officil@gmail.com</span>
+                            <button onclick="copyOfficialEmail()" class="shrink-0 px-2.5 py-1 rounded bg-white/5 hover:bg-white hover:text-zinc-950 border border-white/10 text-zinc-300 font-mono text-[11px] transition-colors inline-flex items-center gap-1.5">
+                                <i class="fa-regular fa-copy text-[10px]"></i>
+                                <span>Kopyala</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5 text-xs font-mono text-zinc-400 pt-1">
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span>
+                            <span>PROTOTİP & DONANIM TEKNİK DESTEK</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#FA2828]"></span>
+                            <span>DOĞRUDAN MAILTO ENTEGRASYONU</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sağ: Minimalist Destek Formu -->
+                <div class="lg:col-span-7">
+                    <form id="support-form" onsubmit="handleSupportSubmit(event)" class="p-6 sm:p-8 rounded-xl bg-[#0c0c0e] border border-white/[0.08] space-y-4">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="sup-name" class="block text-[11px] font-mono text-zinc-400 uppercase mb-1.5">Ad Soyad *</label>
+                                <input type="text" id="sup-name" required placeholder="Adınız Soyadınız"
+                                    class="w-full px-3.5 py-2.5 rounded-lg bg-[#09090b] border border-white/10 text-white placeholder-zinc-600 focus:outline-none focus:border-white/35 text-xs sm:text-sm transition-colors">
+                            </div>
+                            <div>
+                                <label for="sup-email" class="block text-[11px] font-mono text-zinc-400 uppercase mb-1.5">E-Posta *</label>
+                                <input type="email" id="sup-email" required placeholder="ornek@mail.com"
+                                    class="w-full px-3.5 py-2.5 rounded-lg bg-[#09090b] border border-white/10 text-white placeholder-zinc-600 focus:outline-none focus:border-white/35 text-xs sm:text-sm transition-colors">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="sup-subject" class="block text-[11px] font-mono text-zinc-400 uppercase mb-1.5">Konu *</label>
+                            <select id="sup-subject" required
+                                class="w-full px-3.5 py-2.5 rounded-lg bg-[#09090b] border border-white/10 text-white focus:outline-none focus:border-white/35 text-xs sm:text-sm transition-colors">
+                                <option value="Power Board Hakkında Bilgi">Power Board Hakkında Bilgi</option>
+                                <option value="Akıllı Hava Temizleyici Desteği">Akıllı Hava Temizleyici Desteği</option>
+                                <option value="Otonom Taret Projesi Ön Bilgi">Otonom Taret Projesi Ön Bilgi</option>
+                                <option value="Genel Destek / İş Birliği">Genel Destek / İş Birliği</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="sup-message" class="block text-[11px] font-mono text-zinc-400 uppercase mb-1.5">Mesaj *</label>
+                            <textarea id="sup-message" rows="4" required placeholder="Talebinizi veya teknik sorunuzu yazınız..."
+                                class="w-full px-3.5 py-2.5 rounded-lg bg-[#09090b] border border-white/10 text-white placeholder-zinc-600 focus:outline-none focus:border-white/35 text-xs sm:text-sm resize-none transition-colors"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3 px-5 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 font-mono font-semibold text-xs uppercase tracking-wider transition-colors flex items-center justify-center gap-2">
+                            <span>Mesajı E-Posta ile Gönder</span>
+                            <i class="fa-solid fa-paper-plane text-[10px]"></i>
+                        </button>
+
+                        <!-- Gönderim Sonrası Bilgi Kutusu -->
+                        <div id="support-success-box" class="hidden p-4 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-xs space-y-2.5">
+                            <p class="text-zinc-200">
+                                Destek iletiniz <span class="font-mono text-emerald-400">pear.labs.officil@gmail.com</span> adresi için hazırlandı. E-posta uygulamanız otomatik açılmadıysa aşağıdaki bağlantıyı kullanın:
+                            </p>
+                            <a id="direct-mailto-link" href="mailto:pear.labs.officil@gmail.com" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-emerald-500 text-zinc-950 font-mono font-semibold text-[11px] hover:bg-emerald-400 transition-colors">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>E-Posta İstemcisini Aç</span>
+                            </a>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. FOOTER (ALT BİLGİ) -->
+    <footer class="border-t border-white/[0.08] bg-[#09090b] py-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <svg class="w-6 h-6" viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <clipPath id="pear-clip-footer">
+                            <path d="M 190 54 L 186 22 C 185 11, 192 5, 206 5 C 219 5, 225 11, 224 22 L 220 54 C 274 60, 300 96, 312 146 C 324 190, 372 222, 380 286 C 388 358, 328 430, 204 432 C 80 434, 20 358, 28 286 C 36 222, 84 190, 96 146 C 108 96, 134 60, 190 54 Z"/>
+                        </clipPath>
+                    </defs>
+                    <path d="M 190 54 L 186 22 C 185 11, 192 5, 206 5 C 219 5, 225 11, 224 22 L 220 54 C 274 60, 300 96, 312 146 C 324 190, 372 222, 380 286 C 388 358, 328 430, 204 432 C 80 434, 20 358, 28 286 C 36 222, 84 190, 96 146 C 108 96, 134 60, 190 54 Z" fill="#FA2828"/>
+                    <g clip-path="url(#pear-clip-footer)">
+                        <g transform="translate(232, 278) rotate(-45) scale(1.25)">
+                            <path d="M -18 -40 L -18 -11 C -18 -1, -10 7, 0 7 C 10 7, 18 -1, 18 -11 L 18 -40 C 39 -32, 51 -11, 47 12 C 44 30, 32 43, 21 49 L 21 210 L -21 210 L -21 49 C -32 43, -44 30, -47 12 C -51 -11, -39 -32, -18 -40 Z" fill="#FA2828" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+                            <rect x="-6.5" y="42" width="13" height="168" rx="4" fill="#FFFFFF"/>
+                        </g>
+                    </g>
+                </svg>
+                <span class="text-xs font-mono font-semibold tracking-wider text-white">PEAR LABS</span>
+                <span class="text-xs font-mono text-zinc-500">// DONANIM & AR-GE</span>
+            </div>
+            
+            <div class="text-zinc-500 text-xs font-mono">
+                &copy; 2026 PEAR LABS. TÜM HAKLARI SAKLIDIR.
+            </div>
+
+            <a href="#anasayfa" class="text-xs font-mono text-zinc-400 hover:text-white transition-colors">
+                YUKARI &uarr;
+            </a>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODALLAR: ÜRÜN DETAYLARI & YÖNETİCİ PANELİ (ŞİFRE: 1453)              -->
+    <!-- ===================================================================== -->
+
+    <!-- ÜRÜN DETAY MODALI -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-[#0c0c0e] max-w-lg w-full rounded-xl p-6 sm:p-7 border border-white/15 shadow-2xl relative">
+            <button onclick="closeProductModal()" class="absolute top-5 right-5 w-8 h-8 rounded-lg bg-white/5 hover:bg-[#FA2828] text-zinc-300 hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-xs"></i>
+            </button>
+            
+            <div id="product-modal-badge" class="inline-block px-2.5 py-0.5 rounded text-[11px] font-mono mb-3"></div>
+            <h3 id="product-modal-title" class="text-xl sm:text-2xl font-semibold text-white mb-2.5"></h3>
+            <p id="product-modal-desc" class="text-zinc-400 text-xs sm:text-sm leading-relaxed mb-5"></p>
+            
+            <div class="bg-[#09090b] rounded-lg p-4 border border-white/[0.08] mb-5">
+                <h4 class="text-[10px] font-mono text-zinc-500 uppercase tracking-wider mb-2.5">TEKNİK SPESİFİKASYONLAR</h4>
+                <ul id="product-modal-specs" class="space-y-2 text-xs font-mono text-zinc-300"></ul>
+            </div>
+
+            <div class="flex gap-2.5">
+                <a href="#destek" onclick="closeProductModal()" class="flex-1 py-2.5 px-4 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 font-mono font-semibold text-xs text-center uppercase tracking-wider transition-colors">
+                    Teknik Soru Sor
+                </a>
+                <button onclick="closeProductModal()" class="py-2.5 px-4 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 font-mono text-xs uppercase transition-colors">
+                    Kapat
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- YÖNETİCİ PANELİ MODALI (GİRİŞ & HABER EKLEME/SİLME) -->
+    <div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-[#0c0c0e] max-w-2xl w-full rounded-xl p-6 sm:p-8 border border-white/15 shadow-2xl relative my-8">
+            <button onclick="closeAdminModal()" class="absolute top-5 right-5 w-8 h-8 rounded-lg bg-white/5 hover:bg-[#FA2828] text-zinc-300 hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-xs"></i>
+            </button>
+
+            <!-- EKRAN A: ŞİFRE GİRİŞİ -->
+            <div id="admin-login-view" class="py-4 max-w-xs mx-auto text-center">
+                <div class="w-12 h-12 rounded-xl bg-[#141417] border border-white/10 flex items-center justify-center mx-auto mb-4 p-2">
+                    <svg class="w-full h-full" viewBox="0 0 400 440" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <clipPath id="pear-clip-admin">
+                                <path d="M 190 54 L 186 22 C 185 11, 192 5, 206 5 C 219 5, 225 11, 224 22 L 220 54 C 274 60, 300 96, 312 146 C 324 190, 372 222, 380 286 C 388 358, 328 430, 204 432 C 80 434, 20 358, 28 286 C 36 222, 84 190, 96 146 C 108 96, 134 60, 190 54 Z"/>
+                            </clipPath>
+                        </defs>
+                        <path d="M 190 54 L 186 22 C 185 11, 192 5, 206 5 C 219 5, 225 11, 224 22 L 220 54 C 274 60, 300 96, 312 146 C 324 190, 372 222, 380 286 C 388 358, 328 430, 204 432 C 80 434, 20 358, 28 286 C 36 222, 84 190, 96 146 C 108 96, 134 60, 190 54 Z" fill="#FA2828"/>
+                        <g clip-path="url(#pear-clip-admin)">
+                            <g transform="translate(232, 278) rotate(-45) scale(1.25)">
+                                <path d="M -18 -40 L -18 -11 C -18 -1, -10 7, 0 7 C 10 7, 18 -1, 18 -11 L 18 -40 C 39 -32, 51 -11, 47 12 C 44 30, 32 43, 21 49 L 21 210 L -21 210 L -21 49 C -32 43, -44 30, -47 12 C -51 -11, -39 -32, -18 -40 Z" fill="#FA2828" stroke="#FFFFFF" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>
+                                <rect x="-6.5" y="42" width="13" height="168" rx="4" fill="#FFFFFF"/>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+                <h3 class="text-lg font-semibold text-white mb-1">Yetkili Erişimi</h3>
+                <p class="text-zinc-400 text-xs mb-5">
+                    Haber ve duyuru yönetimi için yönetici şifresini girin.
+                </p>
+
+                <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+                    <input type="password" id="admin-password-input" placeholder="••••" required
+                        class="w-full px-4 py-2.5 rounded-lg bg-[#09090b] border border-white/15 text-center text-white font-mono tracking-[0.35em] text-base focus:outline-none focus:border-[#FA2828] transition-colors">
+                    <p id="admin-login-error" class="hidden text-[11px] font-mono text-[#FA2828]">
+                        HATALI ŞİFRE. ERİŞİM REDDEDİLDİ.
+                    </p>
+                    <button type="submit" class="w-full py-2.5 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 font-mono font-semibold text-xs uppercase tracking-wider transition-colors">
+                        Giriş Yap
+                    </button>
+                </form>
+            </div>
+
+            <!-- EKRAN B: YÖNETİM PANELİ -->
+            <div id="admin-dashboard-view" class="hidden space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.08] pb-4 pr-10">
+                    <div>
+                        <h3 class="text-base font-semibold text-white">Pear Labs Haber Yönetimi</h3>
+                        <span class="text-[11px] font-mono text-emerald-400">OTURUM AÇIK // YETKİLİ MODU</span>
+                    </div>
+                    <button onclick="handleAdminLogout()" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-[#FA2828]/20 border border-white/10 hover:border-[#FA2828]/40 text-[11px] font-mono text-zinc-300 hover:text-[#FA2828] transition-colors">
+                        ÇIKIŞ YAP
+                    </button>
+                </div>
+
+                <!-- Yeni Haber Formu -->
+                <form onsubmit="handleAddNews(event)" class="bg-[#09090b] p-4 sm:p-5 rounded-lg border border-white/[0.08] space-y-3.5">
+                    <div class="text-[11px] font-mono text-zinc-400 uppercase tracking-wider">YENİ DUYURU YAYINLA</div>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="sm:col-span-2">
+                            <label class="block text-[11px] font-mono text-zinc-500 mb-1">Başlık *</label>
+                            <input type="text" id="news-title-input" required placeholder="Örn: Otonom Taret Testleri Başladı"
+                                class="w-full px-3 py-2 rounded-lg bg-[#111114] border border-white/10 text-white text-xs focus:outline-none focus:border-white/35">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-mono text-zinc-500 mb-1">Kategori *</label>
+                            <select id="news-category-input" class="w-full px-3 py-2 rounded-lg bg-[#111114] border border-white/10 text-white text-xs focus:outline-none focus:border-white/35">
+                                <option value="Yeni Proje">Yeni Proje</option>
+                                <option value="Ar-Ge">Ar-Ge</option>
+                                <option value="Duyuru">Duyuru</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-[11px] font-mono text-zinc-500 mb-1">Tarih *</label>
+                            <input type="date" id="news-date-input" required
+                                class="w-full px-3 py-2 rounded-lg bg-[#111114] border border-white/10 text-white text-xs focus:outline-none focus:border-white/35">
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-[11px] font-mono text-zinc-500 mb-1">İçerik *</label>
+                            <textarea id="news-content-input" rows="2" required placeholder="Haber metnini giriniz..."
+                                class="w-full px-3 py-2 rounded-lg bg-[#111114] border border-white/10 text-white text-xs focus:outline-none focus:border-white/35 resize-none"></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-2.5 rounded-lg bg-white hover:bg-zinc-200 text-zinc-950 font-mono font-semibold text-xs uppercase tracking-wider transition-colors">
+                        Haberi Yayınla
+                    </button>
+                </form>
+
+                <!-- Mevcut Haberler Listesi -->
+                <div>
+                    <div class="text-[10px] font-mono text-zinc-500 uppercase tracking-wider mb-2.5">YAYINDAKİ KAYITLAR</div>
+                    <div id="admin-news-list" class="space-y-2 max-h-48 overflow-y-auto pr-1">
+                        <!-- JS ile doldurulacak -->
+                    </div>
+                </div>
+
+                <!-- Yetkili Paneli İçindeki Bilgilendirme Notu -->
+                <div class="p-3.5 rounded-lg bg-[#09090b] border border-white/[0.08] text-[11px] text-zinc-400 leading-relaxed">
+                    <strong class="text-zinc-200">Önemli Not (Yetkili Paneli Hakkında):</strong> Bu sitede haberler tarayıcı hafızasına (<code class="font-mono text-zinc-300">localStorage</code>) kaydedildiği için, yetkili panelinden (<code class="font-mono text-zinc-300">1453</code>) eklediğin haberleri sadece o bilgisayardan/telefondan gören kişiler görebilir. Eğer senin eklediğin haberleri herkesin kendi cihazında görmesini istersen, ileride ücretsiz bir veritabanı (örneğin Firebase veya Supabase) bağlamamız gerekir. Bunu yapmak istersen haber vermen yeterli!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- UYGULAMA MANTIĞI (JAVASCRIPT) -->
+    <script>
+        const ADMIN_PASS = "1453";
+        const STORAGE_KEY_NEWS = "pear_labs_news_minimal_v1";
+        const STORAGE_KEY_AUTH = "pear_labs_admin_auth";
+
+        const defaultNews = [
+            {
+                id: 101,
+                title: "Otonom Taret Prototipi Geliştirme Süreci",
+                category: "Yeni Proje",
+                date: "2026-11-28",
+                content: "Tripod denge platformu ve çok eksenli servo kontrol altyapısına sahip otonom taret sistemimizin mekanik gövde entegrasyonu tamamlandı."
+            },
+            {
+                id: 102,
+                title: "Akıllı Hava Temizleyici %100 Fan Verimliliği Testi",
+                category: "Ar-Ge",
+                date: "2026-11-20",
+                content: "Arduino kontrol ünitesi ve MQ hava kalitesi sensörü ile çalışan sistem, 16x2 LCD ekran üzerinden canlı veri akışıyla testlerden başarıyla geçti."
+            },
+            {
+                id: 103,
+                title: "Power Board Saha ve Denge Kalibrasyonu",
+                category: "Duyuru",
+                date: "2026-11-12",
+                content: "Çift tekerlekli, yüksek kapasiteli akü bloğuna ve güçlendirilmiş şasiye sahip Power Board prototipinin sürüş testleri devam ediyor."
+            }
+        ];
+
+        const productDetails = {
+            powerboard: {
+                badge: "MOD-01 // MOBİLİTE PLATFORMU",
+                badgeClass: "bg-emerald-500/10 text-emerald-400 border border-emerald-500/30",
+                title: "Pear Power Board",
+                desc: "Güçlendirilmiş hibrit şasi, kalın dişli arazi tekerlekleri ve merkezi T-gidon yapısıyla yüksek denge ve tork sunan elektrikli ulaşım platformu.",
+                specs: [
+                    "SHASSIS // Güçlendirilmiş ahşap-çelik kompozit gövde",
+                    "POWER   // Yüksek kapasiteli 12V/24V şarj edilebilir akü",
+                    "DRIVE   // Çift tekerlek yüksek torklu motor tahriki",
+                    "CONTROL // Merkezi krom direksiyon borusu ve T-gidon"
+                ]
+            },
+            airpurifier: {
+                badge: "MOD-02 // AKILLI ÇEVRE & IoT",
+                badgeClass: "bg-sky-500/10 text-sky-400 border border-sky-500/30",
+                title: "Pear Akıllı Hava Temizleyici",
+                desc: "Ortam hava kalitesini gerçek zamanlı analiz eden ve sensör verilerine göre fan gücünü otomatik olarak %100 kapasiteye kadar ayarlayan filtreleme ünitesi.",
+                specs: [
+                    "MCU     // Arduino tabanlı gerçek zamanlı kontrol mimarisi",
+                    "DISPLAY // 16x2 Mavi LCD (Hava: 943 / Fan Gucu: %100)",
+                    "FILTER  // Yüksek geçirgenlikli konik partikül filtresi",
+                    "SENSOR  // MQ serisi gaz ve partikül yoğunluk sensörü"
+                ]
+            },
+            turret: {
+                badge: "YENİ PROJE GELİYOR!",
+                badgeClass: "bg-[#FA2828]/15 text-[#FA2828] border border-[#FA2828]/40",
+                title: "Pear Otonom Taret Sistemi",
+                desc: "Üç ayaklı tripod denge gövdesi üzerine inşa edilen, hassas eksen yönlendirme ve otonom takip kabiliyetine sahip yeni nesil donanım projesi.",
+                specs: [
+                    "STATUS  // Kalibrasyon ve test aşamasında (Çok Yakında)",
+                    "MOUNT   // Yüksek stabiliteli 3 ayaklı tripod platform",
+                    "ACTUATE // Çok eksenli servo motor yönlendirme sistemi",
+                    "SYSTEM  // Sensör destekli otonom hedefleme altyapısı"
+                ]
+            }
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const dateInput = document.getElementById("news-date-input");
+            if (dateInput) {
+                dateInput.value = new Date().toISOString().split('T')[0];
+            }
+            renderNews();
+            updateAdminUIState();
+        });
+
+        function getNewsList() {
+            const stored = localStorage.getItem(STORAGE_KEY_NEWS);
+            if (!stored) {
+                localStorage.setItem(STORAGE_KEY_NEWS, JSON.stringify(defaultNews));
+                return defaultNews;
+            }
+            try {
+                return JSON.parse(stored);
+            } catch (e) {
+                return defaultNews;
+            }
+        }
+
+        function saveNewsList(list) {
+            localStorage.setItem(STORAGE_KEY_NEWS, JSON.stringify(list));
+            renderNews();
+            renderAdminNewsList();
+        }
+
+        function formatDateTR(dateStr) {
+            if (!dateStr) return "";
+            const parts = dateStr.split("-");
+            if (parts.length !== 3) return dateStr;
+            const months = ["OCA", "ŞUB", "MAR", "NİS", "MAY", "HAZ", "TEM", "AĞU", "EYL", "EKİ", "KAS", "ARA"];
+            const monthName = months[parseInt(parts[1], 10) - 1] || parts[1];
+            return `${parts[2]} ${monthName} ${parts[0]}`;
+        }
+
+        function renderNews() {
+            const container = document.getElementById("news-container");
+            const newsList = getNewsList();
+
+            if (newsList.length === 0) {
+                container.innerHTML = `
+                    <div class="col-span-full text-center py-10 rounded-xl bg-[#0c0c0e] border border-white/[0.08]">
+                        <p class="text-xs font-mono text-zinc-500">KAYITLI HABER BULUNMUYOR.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = newsList.map(item => {
+                let tagStyle = "text-zinc-300 border-white/15";
+                if (item.category === "Yeni Proje") tagStyle = "text-[#FA2828] border-[#FA2828]/40 bg-[#FA2828]/10";
+                if (item.category === "Ar-Ge") tagStyle = "text-emerald-400 border-emerald-500/30 bg-emerald-500/10";
+
+                return `
+                    <article class="hairline-card rounded-xl p-6 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-2 py-0.5 rounded text-[10px] font-mono uppercase border ${tagStyle}">
+                                    ${escapeHTML(item.category)}
+                                </span>
+                                <span class="text-[11px] font-mono text-zinc-500">
+                                    ${formatDateTR(item.date)}
+                                </span>
+                            </div>
+                            <h3 class="text-base font-semibold text-white mb-2.5 leading-snug">
+                                ${escapeHTML(item.title)}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">
+                                ${escapeHTML(item.content)}
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-3 border-t border-white/[0.06] flex items-center justify-between text-[10px] font-mono text-zinc-500">
+                            <span>PEAR LABS LOG</span>
+                            <span>VERIFIED</span>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        function isAdminLoggedIn() {
+            return sessionStorage.getItem(STORAGE_KEY_AUTH) === "true";
+        }
+
+        function openAdminModal() {
+            const modal = document.getElementById("admin-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            document.getElementById("admin-login-error").classList.add("hidden");
+            document.getElementById("admin-password-input").value = "";
+
+            if (isAdminLoggedIn()) {
+                showAdminDashboard();
+            } else {
+                showAdminLogin();
+            }
+        }
+
+        function closeAdminModal() {
+            const modal = document.getElementById("admin-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function showAdminLogin() {
+            document.getElementById("admin-login-view").classList.remove("hidden");
+            document.getElementById("admin-dashboard-view").classList.add("hidden");
+            setTimeout(() => document.getElementById("admin-password-input").focus(), 80);
+        }
+
+        function showAdminDashboard() {
+            document.getElementById("admin-login-view").classList.add("hidden");
+            document.getElementById("admin-dashboard-view").classList.remove("hidden");
+            renderAdminNewsList();
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const inputVal = document.getElementById("admin-password-input").value.trim();
+            const errorEl = document.getElementById("admin-login-error");
+
+            if (inputVal === ADMIN_PASS) {
+                sessionStorage.setItem(STORAGE_KEY_AUTH, "true");
+                errorEl.classList.add("hidden");
+                showAdminDashboard();
+                updateAdminUIState();
+                showToast("Yetkili oturumu açıldı.", "success");
+            } else {
+                errorEl.classList.remove("hidden");
+                document.getElementById("admin-password-input").value = "";
+                document.getElementById("admin-password-input").focus();
+                showToast("Hatalı şifre.", "error");
+            }
+        }
+
+        function handleAdminLogout() {
+            sessionStorage.removeItem(STORAGE_KEY_AUTH);
+            updateAdminUIState();
+            closeAdminModal();
+            showToast("Oturum kapatıldı.", "info");
+        }
+
+        function updateAdminUIState() {
+            const loggedIn = isAdminLoggedIn();
+            const headerBtnText = document.getElementById("admin-btn-text");
+            const statusDot = document.getElementById("admin-status-dot");
+            const newsBadge = document.getElementById("news-admin-badge");
+
+            if (loggedIn) {
+                headerBtnText.textContent = "Panel Açık";
+                statusDot.classList.remove("bg-[#FA2828]");
+                statusDot.classList.add("bg-emerald-400");
+                newsBadge.classList.remove("hidden");
+                newsBadge.classList.add("inline-flex");
+            } else {
+                headerBtnText.textContent = "Yönetici";
+                statusDot.classList.add("bg-[#FA2828]");
+                statusDot.classList.remove("bg-emerald-400");
+                newsBadge.classList.add("hidden");
+                newsBadge.classList.remove("inline-flex");
+            }
+        }
+
+        function handleAddNews(e) {
+            e.preventDefault();
+            if (!isAdminLoggedIn()) return;
+
+            const title = document.getElementById("news-title-input").value.trim();
+            const category = document.getElementById("news-category-input").value;
+            const date = document.getElementById("news-date-input").value;
+            const content = document.getElementById("news-content-input").value.trim();
+
+            if (!title || !content) return;
+
+            const currentList = getNewsList();
+            currentList.unshift({
+                id: Date.now(),
+                title,
+                category,
+                date,
+                content
+            });
+            saveNewsList(currentList);
+
+            document.getElementById("news-title-input").value = "";
+            document.getElementById("news-content-input").value = "";
+            showToast("Haber yayınlandı.", "success");
+        }
+
+        function deleteNewsItem(id) {
+            if (!isAdminLoggedIn()) return;
+            const updatedList = getNewsList().filter(item => item.id !== id);
+            saveNewsList(updatedList);
+            showToast("Kayıt silindi.", "info");
+        }
+
+        function renderAdminNewsList() {
+            const listContainer = document.getElementById("admin-news-list");
+            const newsList = getNewsList();
+
+            if (newsList.length === 0) {
+                listContainer.innerHTML = `<p class="text-[11px] font-mono text-zinc-500 text-center py-3">YAYINDA KAYIT YOK.</p>`;
+                return;
+            }
+
+            listContainer.innerHTML = newsList.map(item => `
+                <div class="flex items-center justify-between gap-3 px-3 py-2.5 rounded-lg bg-[#09090b] border border-white/[0.08]">
+                    <div class="overflow-hidden">
+                        <div class="text-xs font-medium text-white truncate">${escapeHTML(item.title)}</div>
+                        <div class="text-[10px] font-mono text-zinc-500">${escapeHTML(item.category)} // ${formatDateTR(item.date)}</div>
+                    </div>
+                    <button onclick="deleteNewsItem(${item.id})" title="Sil" class="shrink-0 w-7 h-7 rounded bg-white/5 hover:bg-[#FA2828] text-zinc-400 hover:text-white flex items-center justify-center transition-colors">
+                        <i class="fa-solid fa-trash-can text-[11px]"></i>
+                    </button>
+                </div>
+            `).join("");
+        }
+
+        function handleSupportSubmit(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("sup-name").value.trim();
+            const email = document.getElementById("sup-email").value.trim();
+            const subject = document.getElementById("sup-subject").value;
+            const message = document.getElementById("sup-message").value.trim();
+
+            const targetEmail = "pear.labs.officil@gmail.com";
+            const mailSubject = encodeURIComponent(`[Pear Labs Destek] ${subject} - ${name}`);
+            const mailBody = encodeURIComponent(
+                `Ad Soyad: ${name}\n` +
+                `E-Posta: ${email}\n` +
+                `Konu: ${subject}\n` +
+                `----------------------------------------\n` +
+                `${message}`
+            );
+
+            const mailtoUrl = `mailto:${targetEmail}?subject=${mailSubject}&body=${mailBody}`;
+
+            const successBox = document.getElementById("support-success-box");
+            const directLink = document.getElementById("direct-mailto-link");
+            directLink.href = mailtoUrl;
+            successBox.classList.remove("hidden");
+
+            showToast("E-posta istemcisi yönlendiriliyor...", "success");
+            window.location.href = mailtoUrl;
+        }
+
+        function copyOfficialEmail() {
+            const emailText = "pear.labs.officil@gmail.com";
+            const tempInput = document.createElement("input");
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempInput);
+
+            showToast("Kopyalandı: pear.labs.officil@gmail.com", "success");
+        }
+
+        function openProductModal(key) {
+            const data = productDetails[key];
+            if (!data) return;
+
+            const badgeEl = document.getElementById("product-modal-badge");
+            badgeEl.textContent = data.badge;
+            badgeEl.className = `inline-block px-2.5 py-0.5 rounded text-[11px] font-mono mb-3 ${data.badgeClass}`;
+
+            document.getElementById("product-modal-title").textContent = data.title;
+            document.getElementById("product-modal-desc").textContent = data.desc;
+            document.getElementById("product-modal-specs").innerHTML = data.specs.map(s => `<li>${s}</li>`).join("");
+
+            const modal = document.getElementById("product-modal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById("product-modal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobile-menu");
+            const icon = document.getElementById("mobile-menu-icon");
+            menu.classList.toggle("hidden");
+            if (menu.classList.contains("hidden")) {
+                icon.classList.remove("fa-xmark");
+                icon.classList.add("fa-bars");
+            } else {
+                icon.classList.remove("fa-bars");
+                icon.classList.add("fa-xmark");
+            }
+        }
+
+        function showToast(message, type = "info") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+
+            let dotColor = "bg-zinc-400";
+            if (type === "success") dotColor = "bg-emerald-400";
+            if (type === "error") dotColor = "bg-[#FA2828]";
+
+            toast.className = "pointer-events-auto flex items-center gap-2.5 px-3.5 py-2.5 rounded-lg bg-[#111114] border border-white/15 shadow-xl text-xs font-mono text-zinc-200 transition-all duration-200 opacity-0 translate-y-1";
+            toast.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${dotColor}"></span><span>${escapeHTML(message)}</span>`;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove("opacity-0", "translate-y-1");
+            });
+
+            setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-1");
+                setTimeout(() => toast.remove(), 250);
+            }, 3200);
+        }
+
+        function escapeHTML(str) {
+            return String(str)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        window.addEventListener("click", (e) => {
+            const adminModal = document.getElementById("admin-modal");
+            const productModal = document.getElementById("product-modal");
+            if (e.target === adminModal) closeAdminModal();
+            if (e.target === productModal) closeProductModal();
+        });
+    </script>
+</body>
+</html>
